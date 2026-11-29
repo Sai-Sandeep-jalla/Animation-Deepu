@@ -1,0 +1,93 @@
+:root {
+  --bg-primary: #000000;
+  --bg-secondary: #050505;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-primary);
+  overflow: hidden;
+  position: fixed;
+  inset: 0;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.experience-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: default;
+  transition: cursor 0.3s ease;
+}
+
+.experience-root.cursor-hidden {
+  cursor: none;
+}
+
+.experience-root.cursor-hidden * {
+  cursor: none;
+}
+
+.portrait-video {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--bg-primary);
+  outline: none;
+  border: none;
+  pointer-events: none; /* Allows click to pass to main container */
+}
+
+/* Edge-to-edge full screen across all viewport sizes and orientations */
+.portrait-video.cover {
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Fallback if user prefers letterboxed display */
+.portrait-video.contain {
+  object-fit: contain;
+  object-position: center center;
+}
+
+/* Media query optimizations for mobile & tablet */
+@media (max-width: 768px) {
+  .portrait-video.cover {
+    object-position: center 30%; /* Focus on face for tall mobile displays */
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .portrait-video.cover {
+    object-position: center 40%;
+  }
+}
+
+@media (min-width: 1025px) {
+  .portrait-video.cover {
+    object-position: center center;
+  }
+}
